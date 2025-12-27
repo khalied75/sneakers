@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- css -->
+       <link href="./output.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sneakers</title>
+</head>
+<body>
+    <div id="menuOverlay" class="fixed inset-0 bg-black/75 z-40 hidden"></div>
+    
+    <div id="mobileMenu" class="fixed top-0 left-0 bottom-0 w-2/3 bg-white z-50 p-6 -translate-x-full transition-transform duration-300 md:hidden">
+        <button id="closeMenu" class="mb-12">
+            <img src="../img/icon-close.svg" alt="close">
+        </button>
+        <ul class="flex flex-col gap-6 font-bold text-lg">
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+
+    <header class="max-w-7xl mx-auto px-6 md:px-0 border-b border-gray-200 flex items-center justify-between h-16 md:h-28">
+        <div class="flex items-center gap-4 md:gap-14 h-full">
+            <button id="openMenu" class="md:hidden mt-1">
+                <img src="../img/icon-menu.svg" alt="menu" class="cursor-pointer">
+            </button>
+            <h1 class="text-3xl font-bold pb-1">sneakers</h1>
+            <nav class="hidden md:flex h-full">
+                <ul class="flex gap-8 text-gray-500 h-full items-center">
+                    <li class="h-full flex items-center border-b-4 border-transparent hover:border-orange-500 hover:text-black cursor-pointer transition-all pt-1">Collections</li>
+                    <li class="h-full flex items-center border-b-4 border-transparent hover:border-orange-500 hover:text-black cursor-pointer transition-all pt-1">Men</li>
+                    <li class="h-full flex items-center border-b-4 border-transparent hover:border-orange-500 hover:text-black cursor-pointer transition-all pt-1">Women</li>
+                    <li class="h-full flex items-center border-b-4 border-transparent hover:border-orange-500 hover:text-black cursor-pointer transition-all pt-1">About</li>
+                    <li class="h-full flex items-center border-b-4 border-transparent hover:border-orange-500 hover:text-black cursor-pointer transition-all pt-1">Contact</li>
+                </ul>
+            </nav>
+        </div>
+        <div class="flex items-center gap-5 md:gap-10">
+            <button id="cartBtn" class="relative">
+                <img src="../img/icon-cart.svg" class="w-6 cursor-pointer" alt="cart">
+                <span id="cartBadge" class="absolute -top-2 -right-2 bg-orange-500 text-white text-[10px] px-1.5 rounded-full hidden">0</span>
+            </button>
+            <div class="w-7 md:w-12 h-7 md:h-12 border-2 border-transparent hover:border-orange-500 rounded-full cursor-pointer transition-all">
+                <img src="../img/image-avatar.png" alt="avatar">
+            </div>
+        </div>
+    </header>
+
+    <div id="cartModal" class="hidden absolute top-20 right-2 left-2 md:left-auto md:right-20 md:w-90 bg-white shadow-2xl rounded-xl z-30 min-w-[350px]">
+        <div class="p-5 border-b border-gray-200 font-bold">Cart</div>
+        <div id="cartBody" class="p-6 min-h-[180px] flex items-center justify-center text-gray-500 font-bold">
+            Your cart is empty.
+        </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto md:py-20 md:px-12 flex flex-col md:flex-row gap-8 md:gap-24">
+        
+        <div class="flex-1">
+            <div class="relative group">
+                <img id="mainImg" class="w-full md:rounded-2xl cursor-pointer" src="../img/image-product-1.jpg" alt="product">
+                
+                <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white w-10 h-10 rounded-full flex items-center justify-center md:hidden">
+                    <img src="../img/icon-previous.svg" class="w-3" alt="prev">
+                </button>
+                <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white w-10 h-10 rounded-full flex items-center justify-center md:hidden">
+                    <img src="../img/icon-next.svg" class="w-3" alt="next">
+                </button>
+            </div>
+
+            <div class="hidden md:flex gap-6 mt-8">
+                <div class="thumb-container rounded-xl overflow-hidden cursor-pointer border-2 border-orange-500 active-thumbnail" onclick="updateImage(0, this)">
+                    <img src="../img/image-product-1-thumbnail.jpg" alt="thumb">
+                </div>
+                <div class="thumb-container rounded-xl overflow-hidden cursor-pointer border-2 border-transparent hover:opacity-50 transition-all" onclick="updateImage(1, this)">
+                    <img src="../img/image-product-2-thumbnail.jpg" alt="thumb">
+                </div>
+                <div class="thumb-container rounded-xl overflow-hidden cursor-pointer border-2 border-transparent hover:opacity-50 transition-all" onclick="updateImage(2, this)">
+                    <img src="../img/image-product-3-thumbnail.jpg" alt="thumb">
+                </div>
+                <div class="thumb-container rounded-xl overflow-hidden cursor-pointer border-2 border-transparent hover:opacity-50 transition-all" onclick="updateImage(3, this)">
+                    <img src="../img/image-product-4-thumbnail.jpg" alt="thumb">
+                </div>
+            </div>
+        </div>
+ <img src="../img/" alt="">
+        <div class="flex-1 px-6 md:px-0 py-4">
+            <h3 class="text-orange-500 font-bold uppercase tracking-[2px] text-xs mb-4">Sneaker Company</h3>
+            <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">Fall Limited Edition Sneakers</h2>
+            <p class="text-gray-500 leading-relaxed mb-8">
+                These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole, they’ll withstand everything the weather can offer.
+            </p>
+
+            <div class="flex md:flex-col justify-between items-center md:items-start mb-8">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl font-bold">$125.00</span>
+                    <span class="bg-orange-100 text-orange-600 font-bold px-2 rounded-md">50%</span>
+                </div>
+                <span class="text-gray-300 font-bold line-through">$250.00</span>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="flex items-center justify-between bg-gray-100 rounded-lg p-4 md:w-1/3">
+                    <button onclick="changeQty(-1)" class="hover:opacity-50"><img src="../img/icon-minus.svg"  alt="-" class="cursor-pointer"></button>
+                    <span id="qtyVal" class="font-bold">0</span>
+                    <button onclick="changeQty(1)" class="hover:opacity-50"><img src="../img/icon-plus.svg" alt="+" class="cursor-pointer"></button>
+                </div>
+                <button onclick="addToCart()" class="flex-1 cursor-pointer bg-orange-500 hover:bg-orange-400 text-white font-bold py-4 rounded-xl shadow-lg shadow-orange-200 flex items-center justify-center gap-4">
+                    <img src="../img/icon-cart.svg" class="w-4 brightness-0 invert " alt="">
+                    Add to cart
+                </button>
+            </div>
+        </div>
+    </main>
+    <!-- js -->
+     <script src="index.js"></script>
+</body>
+</html>
